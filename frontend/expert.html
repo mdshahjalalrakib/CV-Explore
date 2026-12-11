@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert CV Customization — CV-Explore</title>
+  <meta name="description" content="Get your CV reviewed, rewritten and tailored by certified HR experts.">
+  <meta name="theme-color" content="#0b2e6b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS (Play CDN) + theme config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JavaScript (deferred, runs after the page is parsed) -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/expert.js" defer></script>
+</head>
+<body data-page="expert">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero-bg">
+      <div class="max-w-site mx-auto px-4 sm:px-6 pt-12 pb-12 grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <span class="eyebrow">Expert CV customization</span>
+          <h1 class="text-4xl sm:text-5xl font-bold mt-2 leading-tight">Get your CV written by <span class="text-gradient">hiring experts</span></h1>
+          <p class="mt-4 text-slate-600 max-w-xl">Our pool of certified HR professionals and recruiters review, rewrite and tailor your CV for the exact job you want — delivered within 48 hours.</p>
+          <div class="flex flex-wrap gap-3 mt-7">
+            <a href="#request" class="btn btn-primary">Request expert help</a>
+            <a href="#experts" class="btn btn-outline">Meet the experts</a>
+          </div>
+          <div class="flex flex-wrap gap-6 mt-8 text-sm">
+            <p><i class="fa-solid fa-star text-brand"></i> <strong>4.9/5</strong> average rating</p>
+            <p><i class="fa-solid fa-clock text-brand"></i> <strong>48h</strong> delivery</p>
+            <p><i class="fa-solid fa-rotate text-brand"></i> <strong>7 days</strong> free revisions</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 reveal">
+          <div class="card p-5"><div class="icon-badge"><i class="fa-solid fa-magnifying-glass"></i></div><p class="font-bold mt-3">CV Review</p><p class="text-sm text-slate-500">Detailed written feedback</p><p class="font-bold text-navy mt-2">৳499</p></div>
+          <div class="card p-5 mt-8"><div class="icon-badge navy"><i class="fa-solid fa-pen-fancy"></i></div><p class="font-bold mt-3">Full Rewrite</p><p class="text-sm text-slate-500">Complete ATS-ready CV</p><p class="font-bold text-navy mt-2">৳1,999</p></div>
+          <div class="card p-5"><div class="icon-badge navy"><i class="fa-solid fa-bullseye"></i></div><p class="font-bold mt-3">Job Tailoring</p><p class="text-sm text-slate-500">Customized for one job</p><p class="font-bold text-navy mt-2">৳999</p></div>
+          <div class="card p-5 mt-8"><div class="icon-badge"><i class="fa-brands fa-linkedin-in"></i></div><p class="font-bold mt-3">LinkedIn Makeover</p><p class="text-sm text-slate-500">Profile optimization</p><p class="font-bold text-navy mt-2">৳1,499</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="max-w-site mx-auto px-4 sm:px-6">
+        <h2 class="text-3xl font-bold text-center">How it works</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+          <div class="text-center reveal"><div class="w-14 h-14 mx-auto rounded-full bg-navy text-white grid place-items-center text-xl font-bold">1</div><h3 class="font-bold mt-4">Choose a service</h3><p class="text-sm text-slate-500 mt-1">Pick review, rewrite, tailoring or LinkedIn.</p></div>
+          <div class="text-center reveal"><div class="w-14 h-14 mx-auto rounded-full bg-navy text-white grid place-items-center text-xl font-bold">2</div><h3 class="font-bold mt-4">Upload your CV</h3><p class="text-sm text-slate-500 mt-1">Add your target job and any notes.</p></div>
+          <div class="text-center reveal"><div class="w-14 h-14 mx-auto rounded-full bg-brand text-white grid place-items-center text-xl font-bold">3</div><h3 class="font-bold mt-4">Expert works on it</h3><p class="text-sm text-slate-500 mt-1">Track progress in your dashboard.</p></div>
+          <div class="text-center reveal"><div class="w-14 h-14 mx-auto rounded-full bg-brand text-white grid place-items-center text-xl font-bold">4</div><h3 class="font-bold mt-4">Get your new CV</h3><p class="text-sm text-slate-500 mt-1">Delivered in 48 hours with free revisions.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experts" class="py-16 bg-slate-50">
+      <div class="max-w-site mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div><span class="eyebrow">Expert pool</span><h2 class="text-3xl font-bold mt-1">Meet our CV experts</h2></div>
+          <div class="flex items-center gap-2 card px-3"><i class="fa-solid fa-magnifying-glass text-slate-400"></i><input id="expert-search" class="py-2.5 outline-none bg-transparent" placeholder="Search by industry or skill"></div>
+        </div>
+        <div id="expert-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8"></div>
+      </div>
+    </section>
+
+    <section id="request" class="py-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-2xl font-bold">Request expert customization</h2>
+          <p class="text-slate-500 text-sm mt-1">Fill in the details and an expert will start working on your CV.</p>
+          <form id="expert-form" class="mt-6 grid sm:grid-cols-2 gap-5" novalidate>
+            <div><label class="form-label" for="e-service">Service *</label>
+              <select id="e-service" name="service" class="form-input" data-validate="required">
+                <option value="">Select a service</option><option value="review">CV Review — ৳499</option><option value="tailoring">Job Tailoring — ৳999</option><option value="rewrite">Full Rewrite — ৳1,999</option><option value="linkedin">LinkedIn Makeover — ৳1,499</option>
+              </select><p class="form-error" data-error-for="e-service"></p></div>
+            <div><label class="form-label" for="e-expert">Preferred expert</label><select id="e-expert" name="expert" class="form-input"><option value="">Any available expert</option></select></div>
+            <div><label class="form-label" for="e-title">Target job title *</label><input id="e-title" name="targetRole" class="form-input" data-validate="required" placeholder="e.g. Software Engineer"><p class="form-error" data-error-for="e-title"></p></div>
+            <div><label class="form-label" for="e-industry">Industry</label><input id="e-industry" name="industry" class="form-input" placeholder="e.g. IT, NGO, Banking"></div>
+            <div class="sm:col-span-2"><label class="form-label" for="e-jd">Job description (optional)</label><textarea id="e-jd" name="jobDescription" class="form-input" rows="4" placeholder="Paste the job description for tailoring"></textarea></div>
+            <div class="sm:col-span-2"><label class="form-label" for="e-cv">Your current CV * <span class="text-slate-400 font-normal">(PDF/DOCX, max 2 MB)</span></label><input id="e-cv" name="cv" type="file" accept=".pdf,.docx" class="form-input !py-2" data-validate="required"><p class="form-error" data-error-for="e-cv"></p></div>
+            <div class="sm:col-span-2"><label class="form-label" for="e-notes">Notes for the expert</label><textarea id="e-notes" name="notes" class="form-input" rows="3" placeholder="Anything we should know?"></textarea></div>
+            <div class="sm:col-span-2"><button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit request</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

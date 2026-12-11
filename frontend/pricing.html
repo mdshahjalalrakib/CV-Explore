@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing — CV-Explore</title>
+  <meta name="description" content="Simple pricing for ATS checks, premium CV templates and expert CV writing.">
+  <meta name="theme-color" content="#0b2e6b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS (Play CDN) + theme config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JavaScript (deferred, runs after the page is parsed) -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/pricing.js" defer></script>
+</head>
+<body data-page="pricing">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero-bg relative overflow-hidden">
+      <div class="max-w-site mx-auto px-4 sm:px-6 pt-14 pb-10 text-center">
+        <span class="eyebrow">Pricing</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-2 leading-tight">Build a strikingly powerful CV<br class="hidden sm:block"> approved by recruiters</h1>
+        <p class="mt-4 text-slate-600 max-w-xl mx-auto">Start free. Upgrade when you need unlimited ATS checks, premium templates or a CV written by an expert.</p>
+        <a href="builder.html" class="btn btn-primary mt-6">Build my CV now</a>
+
+        <div class="billing-toggle inline-flex mt-10 p-1 bg-white rounded-full border border-slate-200 shadow-sm" id="billing">
+          <button class="active" data-cycle="monthly">Monthly</button>
+          <button data-cycle="quarterly">Quarterly <span class="text-green-600 text-xs">-20%</span></button>
+          <button data-cycle="yearly">Yearly <span class="text-green-600 text-xs">-33%</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-16 -mt-2">
+      <div id="plans" class="max-w-site mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-6 items-start pt-6"></div>
+      <div class="max-w-site mx-auto px-4 sm:px-6 mt-10 flex flex-wrap justify-center items-center gap-4 text-sm text-slate-500">
+        <span>We accept:</span>
+        <span class="pill pill-navy"><i class="fa-solid fa-mobile-screen"></i> bKash</span>
+        <span class="pill pill-navy"><i class="fa-solid fa-mobile-screen"></i> Nagad</span>
+        <span class="pill pill-navy"><i class="fa-brands fa-cc-visa"></i> Visa</span>
+        <span class="pill pill-navy"><i class="fa-brands fa-cc-mastercard"></i> Mastercard</span>
+        <span class="pill pill-navy"><i class="fa-brands fa-cc-amex"></i> Amex</span>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="py-16 bg-slate-50">
+      <div class="max-w-site mx-auto px-4 sm:px-6">
+        <h2 class="text-3xl font-bold text-center">Compare plans</h2>
+        <div class="card mt-8 overflow-x-auto">
+          <table class="w-full text-sm min-w-[560px]">
+            <thead class="bg-navy text-white"><tr><th class="text-left p-4">Feature</th><th class="p-4">Free</th><th class="p-4">Pro</th><th class="p-4">Expert</th></tr></thead>
+            <tbody id="compare-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="text-3xl font-bold text-center">Billing questions</h2>
+        <div class="mt-8">
+          <div class="faq-item"><button class="faq-q"><span class="plus"><i class="fa-solid fa-plus text-xs"></i></span>Can I cancel anytime?</button><div class="faq-a"><p class="pb-5 pl-9">Yes. You can cancel from your dashboard and keep access until the end of your billing period.</p></div></div>
+          <div class="faq-item"><button class="faq-q"><span class="plus"><i class="fa-solid fa-plus text-xs"></i></span>Is the Free plan really free?</button><div class="faq-a"><p class="pb-5 pl-9">Yes — no card needed. You get a daily ATS check, basic templates and job search forever.</p></div></div>
+          <div class="faq-item"><button class="faq-q"><span class="plus"><i class="fa-solid fa-plus text-xs"></i></span>How fast is expert delivery?</button><div class="faq-a"><p class="pb-5 pl-9">Your customized CV is delivered within 48 hours, with unlimited revisions for 7 days.</p></div></div>
+          <div class="faq-item"><button class="faq-q"><span class="plus"><i class="fa-solid fa-plus text-xs"></i></span>Do you offer refunds?</button><div class="faq-a"><p class="pb-5 pl-9">If you're not satisfied within 7 days of purchase, contact us for a full refund.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Checkout modal -->
+  <div id="checkout-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box p-6 !max-w-md">
+      <div class="flex justify-between items-center"><h3 class="text-xl font-bold">Confirm your plan</h3><button data-modal-close class="w-9 h-9 rounded-full hover:bg-slate-100" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="checkout-summary" class="mt-4 bg-slate-50 rounded-xl p-4"></div>
+      <p class="form-label mt-5">Payment method</p>
+      <div class="grid grid-cols-3 gap-2" id="pay-methods">
+        <label class="chip text-center active"><input type="radio" name="pay" value="bkash" class="hidden" checked>bKash</label>
+        <label class="chip text-center"><input type="radio" name="pay" value="nagad" class="hidden">Nagad</label>
+        <label class="chip text-center"><input type="radio" name="pay" value="card" class="hidden">Card</label>
+      </div>
+      <p class="text-xs text-slate-500 mt-3"><i class="fa-solid fa-circle-info"></i> Demo checkout: connect a payment gateway (e.g. SSLCommerz / bKash PGW) in the backend for live payments.</p>
+      <button id="confirm-plan" class="btn btn-primary btn-block mt-5">Confirm &amp; subscribe</button>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+</body>
+</html>

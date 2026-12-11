@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV-Explore — Free ATS CV Checker, CV Builder & Job Search</title>
+  <meta name="description" content="Check if your CV is ATS friendly, fix mistakes, build a CV from templates, find jobs and get expert CV customization.">
+  <meta name="theme-color" content="#0b2e6b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS (Play CDN) + theme config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JavaScript (deferred, runs after the page is parsed) -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/ats-engine.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</head>
+<body data-page="home" class="bg-white">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ================= HERO + ATS CHECKER ================= -->
+    <section id="ats-checker" class="hero-bg overflow-hidden">
+      <div class="max-w-site mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-16 lg:pb-24 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="eyebrow">ATS CV Checker</span>
+          <h1 class="mt-3 text-4xl sm:text-5xl lg:text-[56px] font-bold leading-tight text-slate-900">Is your CV <span class="text-gradient">ATS friendly</span> enough?</h1>
+          <p class="mt-5 text-lg text-slate-600 max-w-xl">A free and fast CV checker that runs 25+ crucial checks on your CV's content, structure and keywords — then shows you exactly how to fix every mistake so you get more interview calls.</p>
+
+          <!-- Upload card -->
+          <div class="mt-8 card p-5 sm:p-6">
+            <div id="dropzone" class="dropzone p-6 sm:p-8 text-center cursor-pointer" tabindex="0" role="button" aria-label="Upload your CV">
+              <input id="cv-file" type="file" accept=".pdf,.docx,.txt" class="hidden">
+              <div class="icon-badge mx-auto"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+              <p class="mt-3 font-semibold text-slate-800">Drop your CV here or <span class="text-brand underline">choose a file</span></p>
+              <p class="text-sm text-slate-500 mt-1">PDF &amp; DOCX only. Max 2 MB file size.</p>
+              <p id="file-chosen" class="hidden mt-3 pill pill-navy"></p>
+            </div>
+
+            <button id="toggle-jd" type="button" class="mt-4 text-sm font-semibold text-navy hover:text-brand"><i class="fa-solid fa-plus mr-1"></i> Add a job description for keyword matching (optional)</button>
+            <div id="jd-wrap" class="hidden mt-3">
+              <textarea id="job-description" class="form-input" rows="4" placeholder="Paste the job description you are applying for…"></textarea>
+            </div>
+
+            <div class="mt-5 flex flex-col sm:flex-row gap-3">
+              <button id="analyze-btn" class="btn btn-primary flex-1" disabled><i class="fa-solid fa-magnifying-glass-chart"></i> Upload &amp; Check My CV</button>
+              <button type="button" class="btn btn-ghost" data-modal-open="paste-modal"><i class="fa-regular fa-clipboard"></i> Paste text</button>
+            </div>
+            <p class="mt-4 text-xs text-slate-500 flex items-center gap-2"><i class="fa-solid fa-lock"></i> We never share your data with 3rd parties.</p>
+          </div>
+        </div>
+
+        <!-- Hero visual -->
+        <div class="relative hidden lg:block reveal">
+          <div class="card p-6 relative z-10">
+            <div class="flex items-center justify-between">
+              <p class="font-semibold text-navy">CV Score</p>
+              <span class="pill pill-green"><i class="fa-solid fa-circle-check"></i> ATS ready</span>
+            </div>
+            <div class="grid grid-cols-5 gap-6 mt-5 items-center">
+              <div class="col-span-2 flex justify-center">
+                <div class="gauge" style="--val:86;--col:#16a34a"><div class="text-center"><p class="text-4xl font-bold text-slate-900">86</p><p class="text-xs text-slate-500">out of 100</p></div></div>
+              </div>
+              <div class="col-span-3 space-y-3 text-sm">
+                <div><div class="flex justify-between"><span>ATS Essentials</span><span class="font-semibold text-green-600">9/9</span></div><div class="h-2 rounded bg-slate-100 mt-1"><div class="h-2 rounded bg-green-500 w-full"></div></div></div>
+                <div><div class="flex justify-between"><span>Sections</span><span class="font-semibold text-green-600">5/5</span></div><div class="h-2 rounded bg-slate-100 mt-1"><div class="h-2 rounded bg-green-500 w-full"></div></div></div>
+                <div><div class="flex justify-between"><span>Content</span><span class="font-semibold text-amber-600">6/8</span></div><div class="h-2 rounded bg-slate-100 mt-1"><div class="h-2 rounded bg-amber-500" style="width:75%"></div></div></div>
+                <div><div class="flex justify-between"><span>Job match</span><span class="font-semibold text-brand">72%</span></div><div class="h-2 rounded bg-slate-100 mt-1"><div class="h-2 rounded bg-brand" style="width:72%"></div></div></div>
+              </div>
+            </div>
+            <div class="mt-6 space-y-2">
+              <div class="check-item"><span class="status-dot status-pass"><i class="fa-solid fa-check"></i></span><div><p class="font-semibold text-sm">ATS parse rate</p><p class="text-xs text-slate-500">100% of the content was parsed cleanly.</p></div></div>
+              <div class="check-item"><span class="status-dot status-warn"><i class="fa-solid fa-exclamation"></i></span><div><p class="font-semibold text-sm">Quantified impact</p><p class="text-xs text-slate-500">Add numbers to 3 more bullet points.</p></div></div>
+            </div>
+          </div>
+          <div class="absolute -top-6 -right-6 w-40 h-40 rounded-3xl bg-brand/20 rotate-12"></div>
+          <div class="absolute -bottom-8 -left-8 w-48 h-48 rounded-full bg-navy/10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ANALYSIS RESULT (dynamic) ================= -->
+    <section id="ats-result" class="hidden bg-slate-50 border-y border-slate-200">
+      <div class="max-w-site mx-auto px-4 sm:px-6 py-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="eyebrow">Your report</span>
+            <h2 class="text-3xl font-bold text-slate-900 mt-1">ATS analysis for <span id="result-file" class="text-navy"></span></h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="download-report" class="btn btn-ghost btn-sm"><i class="fa-solid fa-download"></i> Download report</button>
+            <a href="builder.html" class="btn btn-navy btn-sm"><i class="fa-solid fa-pen-to-square"></i> Build ATS CV</a>
+            <a href="expert.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-user-tie"></i> Get expert help</a>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6 mt-8">
+          <!-- Score -->
+          <div class="card p-6 text-center">
+            <div id="score-gauge" class="gauge mx-auto" style="--val:0"><div><p id="score-value" class="text-5xl font-bold text-slate-900">0</p><p class="text-xs text-slate-500">out of 100</p></div></div>
+            <p id="score-grade" class="mt-4 text-xl font-bold"></p>
+            <p id="score-summary" class="text-sm text-slate-500 mt-1"></p>
+            <div id="category-bars" class="mt-6 space-y-3 text-left text-sm"></div>
+            <p id="analysis-source" class="mt-5 text-xs text-slate-400"></p>
+          </div>
+
+          <!-- Checks -->
+          <div class="card p-6 lg:col-span-2">
+            <div class="flex flex-wrap gap-2" id="check-tabs">
+              <button class="chip active" data-filter="all">All checks</button>
+              <button class="chip" data-filter="issues">Issues only</button>
+              <button class="chip" data-filter="essentials">ATS essentials</button>
+              <button class="chip" data-filter="sections">Sections</button>
+              <button class="chip" data-filter="content">Content</button>
+              <button class="chip" data-filter="match">Job match</button>
+            </div>
+            <div id="checks-list" class="mt-5 space-y-3 max-h-[520px] overflow-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Keywords -->
+        <div id="keywords-card" class="card p-6 mt-6 hidden">
+          <h3 class="text-lg font-bold">Job description keyword match <span id="kw-percent" class="pill pill-orange ml-2"></span></h3>
+          <div class="grid md:grid-cols-2 gap-6 mt-4">
+            <div><p class="text-sm font-semibold text-green-700 mb-2"><i class="fa-solid fa-circle-check"></i> Found in your CV</p><div id="kw-found" class="flex flex-wrap gap-2"></div></div>
+            <div><p class="text-sm font-semibold text-red-700 mb-2"><i class="fa-solid fa-circle-xmark"></i> Missing keywords</p><div id="kw-missing" class="flex flex-wrap gap-2"></div></div>
+          </div>
+        </div>
+
+        <!-- Editor -->
+        <div class="card p-6 mt-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold">Fix mistakes &amp; re-check</h3>
+              <p class="text-sm text-slate-500">Edit the text our ATS read from your CV. Use Auto-fix for common issues, then re-analyze to see your new score.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="autofix-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto-fix</button>
+              <button id="reanalyze-btn" class="btn btn-primary btn-sm"><i class="fa-solid fa-rotate"></i> Re-analyze</button>
+              <button id="copy-text-btn" class="btn btn-ghost btn-sm"><i class="fa-regular fa-copy"></i> Copy</button>
+            </div>
+          </div>
+          <textarea id="cv-text" class="form-input mt-4 font-mono text-sm" rows="14" spellcheck="true"></textarea>
+          <div id="fix-log" class="mt-3 text-sm text-green-700"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW SCORE WORKS ================= -->
+    <section class="py-20">
+      <div class="max-w-site mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-14 items-center">
+        <div class="reveal relative">
+          <div class="rounded-3xl bg-gradient-to-br from-navy-900 to-navy-500 p-8 sm:p-10 shadow-2xl">
+            <div class="flex items-center gap-3 text-white">
+              <div class="w-12 h-12 rounded-xl bg-brand grid place-items-center text-xl"><i class="fa-solid fa-gauge-high"></i></div>
+              <div><p class="text-xs uppercase tracking-widest text-white/60">CV Grader</p><p class="font-bold">Two-tier scoring</p></div>
+            </div>
+            <div class="mt-6 bg-white rounded-2xl p-5">
+              <div class="flex gap-4 items-center">
+                <div class="w-14 h-14 rounded-full bg-slate-200 grid place-items-center font-bold text-slate-500">TF</div>
+                <div class="flex-1 space-y-2"><div class="h-3 rounded bg-slate-800 w-2/3"></div><div class="h-2 rounded bg-brand w-1/3"></div></div>
+              </div>
+              <div class="mt-5 space-y-2"><div class="h-2 rounded bg-slate-200"></div><div class="h-2 rounded bg-slate-200 w-11/12"></div><div class="h-2 rounded bg-slate-200 w-4/5"></div></div>
+              <div class="mt-5 grid grid-cols-3 gap-3 text-center text-xs">
+                <div class="rounded-lg bg-green-50 text-green-700 py-2 font-semibold">Parsed ✓</div>
+                <div class="rounded-lg bg-amber-50 text-amber-700 py-2 font-semibold">Content !</div>
+                <div class="rounded-lg bg-navy-50 text-navy py-2 font-semibold">Keywords ✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">How it works</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">CV-Explore forms its ATS score with a two-tier system</h2>
+          <p class="mt-5 text-slate-600 leading-relaxed">When you apply for a job, there's a high chance your CV is screened by an Applicant Tracking System (ATS) before a recruiter ever sees it. The ATS extracts your content into a searchable database — if it can't read your CV, you're out.</p>
+          <p class="mt-4 text-slate-600 leading-relaxed"><strong class="text-navy">Tier 1 — Readability:</strong> we check whether an ATS can parse your file, find your contact details, map your sections and read your dates.</p>
+          <p class="mt-3 text-slate-600 leading-relaxed"><strong class="text-navy">Tier 2 — Quality:</strong> we check the content a recruiter cares about — measurable impact, action verbs, spelling, length and keyword match with the job.</p>
+          <a href="#ats-checker" class="btn btn-primary mt-7">Check my CV now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHECK CATEGORIES (navy) ================= -->
+    <section class="navy-section py-20">
+      <div class="max-w-site mx-auto px-4 sm:px-6 relative z-10">
+        <div class="text-center max-w-3xl mx-auto reveal">
+          <h2 class="text-3xl sm:text-4xl font-bold">A smart CV checker that goes beyond typos</h2>
+          <p class="mt-4 text-white/75">We check your CV against what both ATS software and human recruiters look for — across four categories and 25+ individual checks.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+          <div class="bg-white text-slate-800 rounded-2xl p-6 reveal">
+            <div class="icon-badge navy"><i class="fa-solid fa-file-shield"></i></div>
+            <h3 class="font-bold mt-4 text-lg">ATS essentials</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>File format &amp; size</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>ATS parse rate</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Professional email</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Phone &amp; LinkedIn</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Date consistency</li>
+            </ul>
+          </div>
+          <div class="bg-white text-slate-800 rounded-2xl p-6 reveal">
+            <div class="icon-badge"><i class="fa-solid fa-pen-nib"></i></div>
+            <h3 class="font-bold mt-4 text-lg">Content</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Quantified impact</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Action verbs</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Weak phrases</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Spelling</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Repetition &amp; length</li>
+            </ul>
+          </div>
+          <div class="bg-white text-slate-800 rounded-2xl p-6 reveal">
+            <div class="icon-badge navy"><i class="fa-solid fa-layer-group"></i></div>
+            <h3 class="font-bold mt-4 text-lg">Sections</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Summary / Profile</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Work experience</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Education</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Skills</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Projects &amp; certifications</li>
+            </ul>
+          </div>
+          <div class="bg-white text-slate-800 rounded-2xl p-6 reveal">
+            <div class="icon-badge"><i class="fa-solid fa-bullseye"></i></div>
+            <h3 class="font-bold mt-4 text-lg">Job match</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Keyword extraction</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Found vs. missing</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Match percentage</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Tailoring suggestions</li>
+              <li><i class="fa-solid fa-square-check text-green-600 mr-2"></i>Related jobs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="py-20 bg-slate-50">
+      <div class="max-w-site mx-auto px-4 sm:px-6 space-y-20">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="reveal order-2 lg:order-1">
+            <div class="relative card p-6 dots-bg">
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl shadow p-4"><p class="font-bold text-sm">AYESHA RAHMAN</p><p class="text-xs text-brand">Frontend Developer</p><div class="mt-3 space-y-1.5"><div class="h-1.5 bg-slate-200 rounded"></div><div class="h-1.5 bg-slate-200 rounded w-4/5"></div><div class="h-1.5 bg-slate-200 rounded w-3/5"></div></div></div>
+                <div class="space-y-3">
+                  <span class="pill pill-navy">Contact information</span>
+                  <span class="pill pill-orange">Skills</span>
+                  <span class="pill pill-green">Experience</span>
+                  <span class="pill pill-amber">Keywords</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal order-1 lg:order-2">
+            <span class="eyebrow">ATS understanding check</span>
+            <h2 class="text-3xl font-bold mt-2">See your CV through the eyes of an ATS</h2>
+            <p class="mt-4 text-slate-600 leading-relaxed">Part of your score is based on parse-ability. We extract your contact details, sections, dates, links and skills the way popular ATS do, then show what was read correctly and what was lost.</p>
+            <ul class="mt-5 space-y-2 text-slate-700">
+              <li><i class="fa-solid fa-check text-brand mr-2"></i>Readable contact information &amp; links</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i>Standard section headings</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i>Consistent date formats</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="reveal">
+            <span class="eyebrow">Tailor to the job</span>
+            <h2 class="text-3xl font-bold mt-2">Tailor your CV to a job description</h2>
+            <p class="mt-4 text-slate-600 leading-relaxed">Paste the job you're applying for and the checker gives job-specific suggestions. It identifies which skills and keywords you already have and which are missing — then you can fix them right in the editor.</p>
+            <a href="#ats-checker" class="btn btn-navy mt-6">Try keyword match</a>
+          </div>
+          <div class="reveal">
+            <div class="card p-6">
+              <p class="text-sm font-semibold text-slate-500">Keyword match</p>
+              <div class="flex items-end gap-3 mt-1"><p class="text-4xl font-bold text-navy">72%</p><span class="pill pill-green mb-2">+18% after edits</span></div>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="pill pill-green">react</span><span class="pill pill-green">javascript</span><span class="pill pill-green">tailwind</span><span class="pill pill-green">rest api</span>
+                <span class="pill pill-red">typescript</span><span class="pill pill-red">unit testing</span><span class="pill pill-red">ci/cd</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PUT SCORE TO WORK ================= -->
+    <section class="py-20">
+      <div class="max-w-site mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <h2 class="text-3xl sm:text-4xl font-bold">Put your CV score to work</h2>
+          <p class="mt-3 text-slate-600">Checking is step one. CV-Explore covers the rest — building, customizing and applying.</p>
+        </div>
+        <div id="work-tabs" class="flex flex-wrap justify-center gap-2 mt-8">
+          <button class="chip active" data-tab="builder">CV Builder</button>
+          <button class="chip" data-tab="templates">CV Templates</button>
+          <button class="chip" data-tab="jobs">Job Search</button>
+          <button class="chip" data-tab="expert">Expert Customization</button>
+        </div>
+        <div id="work-panel" class="mt-10 grid lg:grid-cols-2 gap-10 items-center"></div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERT POOL ================= -->
+    <section class="py-20 bg-slate-50">
+      <div class="max-w-site mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row justify-between md:items-end gap-4">
+          <div class="reveal">
+            <span class="eyebrow">Expert pool</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mt-1">Get your CV customized by experts</h2>
+            <p class="mt-3 text-slate-600 max-w-xl">Certified HR professionals and recruiters rewrite and tailor your CV for your target job — delivered within 48 hours.</p>
+          </div>
+          <a href="expert.html" class="btn btn-primary">Browse all experts <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div id="experts-preview" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10"></div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="py-16 bg-gradient-to-r from-navy-50 to-brand-50">
+      <div class="max-w-site mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div><p class="text-4xl font-bold text-navy" data-count="52000" data-suffix="+">0</p><p class="text-slate-600 mt-1 text-sm">CVs analyzed</p></div>
+        <div><p class="text-4xl font-bold text-navy" data-count="25" data-suffix="+">0</p><p class="text-slate-600 mt-1 text-sm">checks on every CV</p></div>
+        <div><p class="text-4xl font-bold text-navy" data-count="3400" data-suffix="+">0</p><p class="text-slate-600 mt-1 text-sm">active job postings</p></div>
+        <div><p class="text-4xl font-bold text-navy" data-count="4.9">0</p><p class="text-slate-600 mt-1 text-sm">average expert rating</p></div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="py-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="text-3xl sm:text-4xl font-bold text-center">Frequently asked questions</h2>
+        <div id="faq-list" class="mt-10"></div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="pb-20 px-4 sm:px-6">
+      <div class="max-w-site mx-auto navy-section rounded-3xl px-6 sm:px-12 py-14 text-center">
+        <div class="relative z-10">
+          <h2 class="text-3xl sm:text-4xl font-bold">Ready to land more interviews?</h2>
+          <p class="mt-3 text-white/75 max-w-xl mx-auto">Check your CV for free, fix every mistake and build an ATS-friendly CV in minutes.</p>
+          <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="#ats-checker" class="btn btn-primary">Check my CV for free</a>
+            <a href="templates.html" class="btn bg-white text-navy hover:bg-slate-100">Browse CV templates</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Paste text modal -->
+  <div id="paste-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="paste-title">
+    <div class="modal-box p-6">
+      <div class="flex justify-between items-center">
+        <h3 id="paste-title" class="text-xl font-bold">Paste your CV text</h3>
+        <button data-modal-close class="w-9 h-9 rounded-full hover:bg-slate-100" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <textarea id="paste-text" class="form-input mt-4" rows="12" placeholder="Paste the full text of your CV here…"></textarea>
+      <div class="mt-4 flex justify-end gap-2">
+        <button data-modal-close class="btn btn-ghost">Cancel</button>
+        <button id="paste-analyze" class="btn btn-primary">Analyze text</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Builder — CV-Explore</title>
+  <meta name="description" content="Build an ATS-friendly CV with live preview and download it as PDF.">
+  <meta name="theme-color" content="#0b2e6b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS (Play CDN) + theme config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JavaScript (deferred, runs after the page is parsed) -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/cv-render.js" defer></script>
+  <script src="assets/js/builder.js" defer></script>
+</head>
+<body data-page="templates" class="bg-slate-50">
+  <div id="site-header"></div>
+
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 py-6">
+    <!-- Toolbar -->
+    <div class="card p-4 flex flex-col xl:flex-row gap-4 xl:items-center justify-between">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="icon-badge shrink-0"><i class="fa-solid fa-pen-ruler"></i></div>
+        <div class="min-w-0 flex-1">
+          <label for="cv-name" class="sr-only">CV name</label>
+          <input id="cv-name" class="text-lg font-bold bg-transparent outline-none border-b border-transparent focus:border-navy w-full" value="My CV">
+          <p id="save-status" class="text-xs text-slate-500">Changes are saved in this browser automatically.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="sample-btn" class="btn btn-ghost btn-sm"><i class="fa-solid fa-file-lines"></i> Sample</button>
+        <button id="reset-btn" class="btn btn-ghost btn-sm"><i class="fa-solid fa-eraser"></i> Clear</button>
+        <button id="ats-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-magnifying-glass-chart"></i> Check ATS score</button>
+        <button id="save-btn" class="btn btn-navy btn-sm"><i class="fa-solid fa-cloud-arrow-up"></i> Save to account</button>
+        <button id="pdf-btn" class="btn btn-primary btn-sm"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+      </div>
+    </div>
+
+    <!-- Mobile view switch -->
+    <div class="lg:hidden mt-4 grid grid-cols-2 gap-2" id="view-switch">
+      <button class="chip active" data-view="edit"><i class="fa-solid fa-pen"></i> Edit</button>
+      <button class="chip" data-view="preview"><i class="fa-regular fa-eye"></i> Preview</button>
+    </div>
+
+    <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-6 mt-6 items-start">
+      <!-- ============ FORM ============ -->
+      <div id="editor-pane" class="space-y-4">
+        <details class="builder-section card p-5" open>
+          <summary class="flex justify-between items-center font-bold"><span><i class="fa-solid fa-swatchbook text-brand mr-2"></i>Template &amp; design</span><i class="fa-solid fa-chevron-down chev transition"></i></summary>
+          <div class="mt-4">
+            <div id="tpl-picker" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
+            <div class="flex flex-wrap items-center gap-4 mt-4">
+              <div class="flex items-center gap-2"><span class="text-sm font-semibold">Color</span><div id="color-picker" class="flex gap-2 flex-wrap"></div>
+                <input id="custom-color" type="color" class="w-8 h-8 rounded cursor-pointer border-0" title="Custom color"></div>
+              <label class="flex items-center gap-2 text-sm font-semibold cursor-pointer"><input id="show-photo" type="checkbox" class="w-4 h-4 accent-orange-500"> Show photo</label>
+            </div>
+          </div>
+        </details>
+
+        <details class="builder-section card p-5" open>
+          <summary class="flex justify-between items-center font-bold"><span><i class="fa-solid fa-user text-brand mr-2"></i>Personal details</span><i class="fa-solid fa-chevron-down chev transition"></i></summary>
+          <div class="grid sm:grid-cols-2 gap-4 mt-4" id="personal-fields">
+            <div><label class="form-label" for="p-fullName">Full name</label><input class="form-input" id="p-fullName" data-p="fullName" placeholder="Ayesha Rahman"></div>
+            <div><label class="form-label" for="p-title">Job title</label><input class="form-input" id="p-title" data-p="title" placeholder="Frontend Developer"></div>
+            <div><label class="form-label" for="p-email">Email</label><input class="form-input" id="p-email" data-p="email" type="email" placeholder="you@gmail.com"></div>
+            <div><label class="form-label" for="p-phone">Phone</label><input class="form-input" id="p-phone" data-p="phone" placeholder="+880 17XX-XXXXXX"></div>
+            <div><label class="form-label" for="p-location">Location</label><input class="form-input" id="p-location" data-p="location" placeholder="Dhaka, Bangladesh"></div>
+            <div><label class="form-label" for="p-linkedin">LinkedIn</label><input class="form-input" id="p-linkedin" data-p="linkedin" placeholder="linkedin.com/in/your-name"></div>
+            <div><label class="form-label" for="p-website">Website / Portfolio</label><input class="form-input" id="p-website" data-p="website" placeholder="github.com/you"></div>
+            <div><label class="form-label" for="p-photo">Photo</label><input class="form-input !py-2 text-sm" id="p-photo" type="file" accept="image/*"></div>
+          </div>
+        </details>
+
+        <details class="builder-section card p-5" open>
+          <summary class="flex justify-between items-center font-bold"><span><i class="fa-solid fa-align-left text-brand mr-2"></i>Professional summary</span><i class="fa-solid fa-chevron-down chev transition"></i></summary>
+          <textarea id="summary" class="form-input mt-4" rows="4" placeholder="2–3 sentences about your experience, top skills and biggest achievement."></textarea>
+          <p class="text-xs text-slate-500 mt-1"><span id="summary-count">0</span> characters · aim for 250–450</p>
+        </details>
+
+        <details class="builder-section card p-5" open>
+          <summary class="flex justify-between items-center font-bold"><span><i class="fa-solid fa-briefcase text-brand mr-2"></i>Work experience</span><i class="fa-solid fa-chevron-down chev transition"></i></summary>
+          <div id="experience-list" class="space-y-4 mt-4"></div>
+          <button class="btn btn-ghost btn-sm mt-4" data-add="experience"><i class="fa-solid fa-plus"></i> Add experience</button>
+        </details>
+
+        <details class="builder-section card p-5">
+          <summary class="flex justify-between items-center font-bold"><span><i class="fa-solid fa-graduation-cap text-brand mr-2"></i>Education</span><i class="fa-solid fa-chevron-down chev transition"></i></summary>
+          <div id="education-list" class="space-y-4 mt-4"></div>
+          <button class="btn btn-ghost btn-sm mt-4" data-add="education"><i class="fa-solid fa-plus"></i> Add education</button>
+        </details>
+
+        <details class="builder-section card p-5">
+          <summary class="flex justify-between items-center font-bold"><span><i class="fa-solid fa-screwdriver-wrench text-brand mr-2"></i>Skills</span><i class="fa-solid fa-chevron-down chev transition"></i></summary>
+          <div class="mt-4">
+            <div class="flex gap-2"><input id="skill-input" class="form-input" placeholder="Type a skill and press Enter"><button id="skill-add" class="btn btn-navy">Add</button></div>
+            <div id="skill-tags" class="flex flex-wrap gap-2 mt-3"></div>
+          </div>
+        </details>
+
+        <details class="builder-section card p-5">
+          <summary class="flex justify-between items-center font-bold"><span><i class="fa-solid fa-diagram-project text-brand mr-2"></i>Projects</span><i class="fa-solid fa-chevron-down chev transition"></i></summary>
+          <div id="projects-list" class="space-y-4 mt-4"></div>
+          <button class="btn btn-ghost btn-sm mt-4" data-add="projects"><i class="fa-solid fa-plus"></i> Add project</button>
+        </details>
+
+        <details class="builder-section card p-5">
+          <summary class="flex justify-between items-center font-bold"><span><i class="fa-solid fa-certificate text-brand mr-2"></i>Certifications &amp; languages</span><i class="fa-solid fa-chevron-down chev transition"></i></summary>
+          <div class="grid sm:grid-cols-2 gap-4 mt-4">
+            <div><label class="form-label" for="certifications">Certifications (one per line)</label><textarea id="certifications" class="form-input" rows="4"></textarea></div>
+            <div><label class="form-label" for="languages">Languages (one per line)</label><textarea id="languages" class="form-input" rows="4"></textarea></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- ============ PREVIEW ============ -->
+      <div id="preview-pane" class="hidden lg:block lg:sticky lg:top-[90px]">
+        <div class="builder-preview-wrap">
+          <div id="preview-box" class="cv-fit mx-auto shadow-2xl bg-white"></div>
+        </div>
+        <p class="text-xs text-slate-500 mt-2 text-center">A4 preview · Use “Download PDF” and choose “Save as PDF” in the print dialog.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

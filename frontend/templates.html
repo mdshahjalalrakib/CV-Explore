@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Templates — CV-Explore</title>
+  <meta name="description" content="ATS-friendly CV templates. Filter by style, color, photo and columns and build your CV in minutes.">
+  <meta name="theme-color" content="#0b2e6b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS (Play CDN) + theme config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JavaScript (deferred, runs after the page is parsed) -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/cv-render.js" defer></script>
+  <script src="assets/js/templates.js" defer></script>
+</head>
+<body data-page="templates">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero-bg">
+      <div class="max-w-site mx-auto px-4 sm:px-6 pt-12 pb-10 text-center">
+        <span class="eyebrow">CV Templates</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-2">ATS-friendly CV templates</h1>
+        <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Pick a professionally designed template, change its color and build your CV in minutes. Every template is tested to be readable by Applicant Tracking Systems.</p>
+      </div>
+    </section>
+
+    <section class="dots-bg border-y border-slate-200 bg-slate-50/60">
+      <div class="max-w-site mx-auto px-4 sm:px-6 py-8">
+        <!-- Category filter -->
+        <div id="cat-filter" class="flex flex-wrap justify-center gap-2">
+          <button class="chip active" data-cat="all"><i class="fa-solid fa-fire text-brand mr-1"></i> All</button>
+          <button class="chip" data-cat="Top Picks"><i class="fa-solid fa-star text-amber-500 mr-1"></i> Top Picks</button>
+          <button class="chip" data-cat="ATS"><i class="fa-solid fa-robot text-navy mr-1"></i> ATS</button>
+          <button class="chip" data-cat="Modern">Modern</button>
+          <button class="chip" data-cat="Simple">Simple</button>
+          <button class="chip" data-cat="Creative">Creative</button>
+          <button class="chip" data-cat="Experienced">Experienced</button>
+          <button class="chip" data-cat="Fresher">Fresher</button>
+        </div>
+
+        <!-- Secondary filters -->
+        <div class="mt-6 flex flex-col lg:flex-row gap-5 lg:items-center justify-between">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="font-semibold text-sm">Color</span>
+            <div id="color-filter" class="flex gap-2 flex-wrap"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-5">
+            <div class="flex items-center gap-2"><span class="font-semibold text-sm">Photo</span>
+              <div id="photo-filter" class="flex gap-1"><button class="chip active" data-v="all">All</button><button class="chip" data-v="yes">Photo</button><button class="chip" data-v="no">No Photo</button></div></div>
+            <div class="flex items-center gap-2"><span class="font-semibold text-sm">Columns</span>
+              <div id="col-filter" class="flex gap-1"><button class="chip active" data-v="all">All</button><button class="chip" data-v="single">Single</button><button class="chip" data-v="double">Double</button></div></div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-4 text-right">You can make more adjustments in the Builder!</p>
+      </div>
+    </section>
+
+    <section class="py-12">
+      <div class="max-w-site mx-auto px-4 sm:px-6">
+        <p id="tpl-count" class="text-sm text-slate-500 mb-5"></p>
+        <div id="tpl-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        <div id="tpl-empty" class="hidden text-center py-16">
+          <i class="fa-regular fa-face-frown text-4xl text-slate-300"></i>
+          <p class="mt-3 text-slate-500">No templates match these filters.</p>
+          <button id="reset-filters" class="btn btn-outline btn-sm mt-4">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-20 px-4 sm:px-6">
+      <div class="max-w-site mx-auto card p-8 sm:p-10 grid md:grid-cols-3 gap-8 items-center">
+        <div class="md:col-span-2">
+          <h2 class="text-2xl sm:text-3xl font-bold">Not sure which template to pick?</h2>
+          <p class="mt-2 text-slate-600">Start with <strong>Classic Professional</strong> — it passes every ATS we tested. Or let one of our experts design and write your CV for you.</p>
+        </div>
+        <div class="flex flex-col gap-3">
+          <a href="builder.html?template=classic-navy" class="btn btn-primary">Start with Classic</a>
+          <a href="expert.html" class="btn btn-outline">Ask an expert</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Preview modal -->
+  <div id="preview-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box !max-w-4xl">
+      <div class="sticky top-0 bg-white z-10 flex justify-between items-center p-4 border-b border-slate-100">
+        <h3 id="preview-title" class="text-lg font-bold"></h3>
+        <div class="flex items-center gap-2">
+          <a id="preview-use" href="#" class="btn btn-primary btn-sm">Use this template</a>
+          <button data-modal-close class="w-9 h-9 rounded-full hover:bg-slate-100" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="p-4 sm:p-6 bg-slate-100"><div id="preview-frame" class="cv-fit mx-auto bg-white shadow-xl" style="aspect-ratio:1/1.414;max-width:794px;overflow:hidden"></div></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+</body>
+</html>

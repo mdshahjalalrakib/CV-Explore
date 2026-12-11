@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — CV-Explore</title>
+  <meta name="description" content="Get in touch with the CV-Explore team.">
+  <meta name="theme-color" content="#0b2e6b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS (Play CDN) + theme config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JavaScript (deferred, runs after the page is parsed) -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero-bg">
+      <div class="max-w-site mx-auto px-4 sm:px-6 pt-12 pb-8 text-center">
+        <span class="eyebrow">Contact</span>
+        <h1 class="text-4xl sm:text-5xl font-bold mt-2">We'd love to hear from you</h1>
+        <p class="mt-4 text-slate-600 max-w-xl mx-auto">Questions about your CV, a plan or a job posting? Send us a message and our team will reply within 24 hours.</p>
+      </div>
+    </section>
+
+    <section class="pb-20">
+      <div class="max-w-site mx-auto px-4 sm:px-6 grid lg:grid-cols-5 gap-8">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="navy-section rounded-2xl p-7">
+            <div class="relative z-10 space-y-6">
+              <h2 class="text-xl font-bold">Contact information</h2>
+              <div class="flex gap-4"><div class="w-11 h-11 rounded-xl bg-white/10 grid place-items-center"><i class="fa-solid fa-location-dot text-brand"></i></div><div><p class="font-semibold">Office</p><p class="text-white/75 text-sm">House 12, Road 5, Dhanmondi, Dhaka 1205</p></div></div>
+              <div class="flex gap-4"><div class="w-11 h-11 rounded-xl bg-white/10 grid place-items-center"><i class="fa-solid fa-envelope text-brand"></i></div><div><p class="font-semibold">Email</p><p class="text-white/75 text-sm">support@cv-explore.com</p></div></div>
+              <div class="flex gap-4"><div class="w-11 h-11 rounded-xl bg-white/10 grid place-items-center"><i class="fa-solid fa-phone text-brand"></i></div><div><p class="font-semibold">Phone</p><p class="text-white/75 text-sm">+880 1700-000000 (Sun–Thu, 10am–6pm)</p></div></div>
+              <div class="flex gap-4"><div class="w-11 h-11 rounded-xl bg-white/10 grid place-items-center"><i class="fa-brands fa-whatsapp text-brand"></i></div><div><p class="font-semibold">WhatsApp</p><p class="text-white/75 text-sm">+880 1700-000000</p></div></div>
+            </div>
+          </div>
+          <div class="card p-6">
+            <h3 class="font-bold">Quick links</h3>
+            <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
+              <a href="index.html#faq" class="rounded-xl bg-slate-50 hover:bg-navy-50 p-4"><i class="fa-solid fa-circle-question text-brand"></i><p class="font-semibold mt-2">FAQ</p></a>
+              <a href="expert.html" class="rounded-xl bg-slate-50 hover:bg-navy-50 p-4"><i class="fa-solid fa-user-tie text-brand"></i><p class="font-semibold mt-2">Expert help</p></a>
+              <a href="pricing.html" class="rounded-xl bg-slate-50 hover:bg-navy-50 p-4"><i class="fa-solid fa-tag text-brand"></i><p class="font-semibold mt-2">Pricing</p></a>
+              <a href="jobs.html" class="rounded-xl bg-slate-50 hover:bg-navy-50 p-4"><i class="fa-solid fa-briefcase text-brand"></i><p class="font-semibold mt-2">Post a job</p></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 card p-6 sm:p-8">
+          <h2 class="text-2xl font-bold">Send us a message</h2>
+          <form id="contact-form" class="mt-6 grid sm:grid-cols-2 gap-5" novalidate>
+            <div><label class="form-label" for="c-name">Full name *</label><input id="c-name" name="name" class="form-input" data-validate="required"><p class="form-error" data-error-for="c-name"></p></div>
+            <div><label class="form-label" for="c-email">Email *</label><input id="c-email" name="email" type="email" class="form-input" data-validate="required email"><p class="form-error" data-error-for="c-email"></p></div>
+            <div><label class="form-label" for="c-phone">Phone</label><input id="c-phone" name="phone" class="form-input" data-validate="phone" placeholder="+880"><p class="form-error" data-error-for="c-phone"></p></div>
+            <div><label class="form-label" for="c-subject">Subject *</label>
+              <select id="c-subject" name="subject" class="form-input" data-validate="required">
+                <option value="">Choose a topic</option><option>ATS CV Checker</option><option>CV Builder &amp; Templates</option><option>Expert CV customization</option><option>Jobs / Employers</option><option>Billing &amp; Plans</option><option>Other</option>
+              </select><p class="form-error" data-error-for="c-subject"></p></div>
+            <div class="sm:col-span-2"><label class="form-label" for="c-message">Message *</label><textarea id="c-message" name="message" class="form-input" rows="6" data-validate="required" maxlength="2000"></textarea><p class="form-error" data-error-for="c-message"></p></div>
+            <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="text-xs text-slate-500"><i class="fa-solid fa-lock"></i> Your information is kept private.</p>
+              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+            </div>
+          </form>
+          <div id="contact-success" class="hidden text-center py-12">
+            <div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-600 grid place-items-center text-2xl"><i class="fa-solid fa-check"></i></div>
+            <h3 class="text-xl font-bold mt-4">Message sent!</h3>
+            <p class="text-slate-600 mt-1">Thanks for reaching out. We'll reply to your email within 24 hours.</p>
+            <button id="contact-again" class="btn btn-outline mt-6">Send another message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-20 px-4 sm:px-6">
+      <div class="max-w-site mx-auto rounded-2xl overflow-hidden border border-slate-200 h-72">
+        <iframe title="CV-Explore office map" class="w-full h-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=90.365%2C23.735%2C90.39%2C23.75&amp;layer=mapnik"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

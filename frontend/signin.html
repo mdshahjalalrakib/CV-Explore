@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — CV-Explore</title>
+  <meta name="description" content="Sign in to your CV-Explore account.">
+  <meta name="theme-color" content="#0b2e6b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS (Play CDN) + theme config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JavaScript (deferred, runs after the page is parsed) -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+</head>
+<body data-page="signin" class="bg-[#f4f6fb]">
+  <div id="site-header"></div>
+
+  <main class="min-h-[calc(100vh-72px)] grid lg:grid-cols-2">
+    <section class="hidden lg:flex navy-section items-center justify-center p-12">
+      <div class="relative z-10 max-w-md">
+        <h2 class="text-4xl font-bold leading-tight">Your next job starts with a better CV.</h2>
+        <p class="mt-4 text-white/75">Sign in to save your CVs, track your ATS scores, apply to jobs and work with experts.</p>
+        <ul class="mt-8 space-y-4">
+          <li class="flex gap-3"><i class="fa-solid fa-circle-check text-brand mt-1"></i> Unlimited CV drafts saved to your account</li>
+          <li class="flex gap-3"><i class="fa-solid fa-circle-check text-brand mt-1"></i> ATS score history for every CV</li>
+          <li class="flex gap-3"><i class="fa-solid fa-circle-check text-brand mt-1"></i> Saved jobs and applications in one place</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="flex items-center justify-center p-4 sm:p-10">
+      <div class="card w-full max-w-md p-7 sm:p-9">
+        <h1 class="text-2xl font-bold text-center">Welcome back</h1>
+        <p class="text-center text-sm text-slate-500 mt-1">Don't have an account? <a href="signup.html" class="text-brand font-semibold underline">Sign up</a></p>
+
+        <div class="space-y-3 mt-6">
+          <button class="social-btn" data-social="Google"><i class="fa-brands fa-google text-[#ea4335]"></i> Continue with Google</button>
+          <button class="social-btn" data-social="Facebook"><i class="fa-brands fa-facebook text-[#1877f2]"></i> Continue with Facebook</button>
+          <button class="social-btn" data-social="LinkedIn"><i class="fa-brands fa-linkedin text-[#0a66c2]"></i> Continue with LinkedIn</button>
+        </div>
+        <div class="divider my-6">or continue with</div>
+
+        <form id="signin-form" class="space-y-4" novalidate>
+          <div><label class="form-label" for="si-email">Email address</label><input id="si-email" name="email" type="email" autocomplete="email" class="form-input" placeholder="Your email address" data-validate="required email"><p class="form-error" data-error-for="si-email"></p></div>
+          <div>
+            <label class="form-label" for="si-password">Password</label>
+            <div class="relative"><input id="si-password" name="password" type="password" autocomplete="current-password" class="form-input pr-11" placeholder="Enter your password" data-validate="required">
+              <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy" data-toggle-pass="si-password" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div>
+            <p class="form-error" data-error-for="si-password"></p>
+          </div>
+          <div class="flex justify-between items-center text-sm">
+            <label class="flex items-center gap-2"><input type="checkbox" id="remember" class="accent-orange-500" checked> Remember me</label>
+            <button type="button" class="text-navy underline" data-modal-open="forgot-modal">Forgot password?</button>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Log in</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Forgot password -->
+  <div id="forgot-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box p-6 !max-w-md">
+      <div class="flex justify-between items-center"><h3 class="text-xl font-bold">Reset your password</h3><button data-modal-close class="w-9 h-9 rounded-full hover:bg-slate-100" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <p class="text-sm text-slate-500 mt-2">Enter your account email and we'll send you a reset link.</p>
+      <form id="forgot-form" class="mt-4 space-y-3" novalidate>
+        <input id="fp-email" type="email" class="form-input" placeholder="you@example.com" data-validate="required email"><p class="form-error" data-error-for="fp-email"></p>
+        <button class="btn btn-navy btn-block" type="submit">Send reset link</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+</body>
+</html>

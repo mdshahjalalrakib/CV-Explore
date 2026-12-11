@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CV-Explore</title>
+  <meta name="description" content="Your CVs, ATS history, jobs and expert requests.">
+  <meta name="theme-color" content="#0b2e6b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS (Play CDN) + theme config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JavaScript (deferred, runs after the page is parsed) -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/dashboard.js" defer></script>
+</head>
+<body data-page="dashboard" class="bg-slate-50">
+  <div id="site-header"></div>
+
+  <main class="max-w-site mx-auto px-4 sm:px-6 py-8">
+    <div class="navy-section rounded-2xl p-6 sm:p-8">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="flex items-center gap-4">
+          <div id="dash-avatar" class="w-16 h-16 rounded-full bg-brand grid place-items-center text-2xl font-bold"></div>
+          <div><p class="text-white/70 text-sm">Welcome back,</p><h1 id="dash-name" class="text-2xl font-bold"></h1><span id="dash-plan" class="pill bg-white/15 text-white mt-1 capitalize"></span></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="index.html#ats-checker" class="btn btn-primary btn-sm"><i class="fa-solid fa-magnifying-glass-chart"></i> Check a CV</a>
+          <a href="builder.html" class="btn bg-white text-navy btn-sm"><i class="fa-solid fa-plus"></i> New CV</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="dash-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6"></div>
+
+    <div class="flex gap-2 overflow-x-auto mt-8 pb-1" id="dash-tabs" role="tablist">
+      <button class="chip active" data-tab="resumes"><i class="fa-solid fa-file-lines mr-1"></i> My CVs</button>
+      <button class="chip" data-tab="analyses"><i class="fa-solid fa-chart-line mr-1"></i> ATS history</button>
+      <button class="chip" data-tab="jobs"><i class="fa-solid fa-briefcase mr-1"></i> Jobs</button>
+      <button class="chip" data-tab="requests"><i class="fa-solid fa-user-tie mr-1"></i> Expert requests</button>
+      <button class="chip" data-tab="profile"><i class="fa-solid fa-gear mr-1"></i> Settings</button>
+    </div>
+
+    <div id="dash-panel" class="mt-6"><div class="skeleton h-40"></div></div>
+
+    <!-- Settings (static markup, shown by the "profile" tab) -->
+    <template id="profile-tpl">
+      <div class="grid lg:grid-cols-2 gap-6">
+        <form id="profile-form" class="card p-6 space-y-4" novalidate>
+          <h2 class="font-bold text-lg">Profile</h2>
+          <div><label class="form-label" for="pf-name">Full name</label><input id="pf-name" class="form-input" data-validate="required"><p class="form-error" data-error-for="pf-name"></p></div>
+          <div><label class="form-label" for="pf-phone">Phone</label><input id="pf-phone" class="form-input" data-validate="phone"><p class="form-error" data-error-for="pf-phone"></p></div>
+          <div><label class="form-label" for="pf-headline">Headline</label><input id="pf-headline" class="form-input" placeholder="e.g. Frontend Developer"></div>
+          <button class="btn btn-navy" type="submit">Save profile</button>
+        </form>
+        <form id="password-form" class="card p-6 space-y-4" novalidate>
+          <h2 class="font-bold text-lg">Change password</h2>
+          <div><label class="form-label" for="pw-current">Current password</label><input id="pw-current" type="password" class="form-input" data-validate="required"><p class="form-error" data-error-for="pw-current"></p></div>
+          <div><label class="form-label" for="pw-new">New password</label><input id="pw-new" type="password" class="form-input" data-validate="required password"><p class="form-error" data-error-for="pw-new"></p></div>
+          <button class="btn btn-outline" type="submit">Update password</button>
+          <hr class="border-slate-100">
+          <button type="button" id="delete-account" class="text-sm text-red-600 font-semibold"><i class="fa-solid fa-triangle-exclamation"></i> Delete my account</button>
+        </form>
+      </div>
+    </template>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

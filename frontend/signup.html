@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — CV-Explore</title>
+  <meta name="description" content="Create your free CV-Explore account.">
+  <meta name="theme-color" content="#0b2e6b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS (Play CDN) + theme config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JavaScript (deferred, runs after the page is parsed) -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+</head>
+<body data-page="signup" class="bg-[#f4f6fb]">
+  <div id="site-header"></div>
+
+  <main class="min-h-[calc(100vh-72px)] flex items-center justify-center p-4 sm:p-10">
+    <div class="card w-full max-w-lg p-7 sm:p-9">
+      <p class="text-center text-sm text-slate-500">Get started for free</p>
+      <h1 class="text-2xl font-bold text-center mt-1">Create your CV-Explore account</h1>
+
+      <div class="grid grid-cols-3 gap-2 mt-6">
+        <button class="social-btn" data-social="Google" aria-label="Sign up with Google"><i class="fa-brands fa-google text-[#ea4335]"></i><span class="hidden sm:inline">Google</span></button>
+        <button class="social-btn" data-social="Facebook" aria-label="Sign up with Facebook"><i class="fa-brands fa-facebook text-[#1877f2]"></i><span class="hidden sm:inline">Facebook</span></button>
+        <button class="social-btn" data-social="LinkedIn" aria-label="Sign up with LinkedIn"><i class="fa-brands fa-linkedin text-[#0a66c2]"></i><span class="hidden sm:inline">LinkedIn</span></button>
+      </div>
+      <div class="divider my-6">or sign up with email</div>
+
+      <form id="signup-form" class="space-y-4" novalidate>
+        <div><label class="form-label" for="su-name">Full Name</label><input id="su-name" name="name" autocomplete="name" class="form-input" data-validate="required"><p class="form-error" data-error-for="su-name"></p></div>
+        <div><label class="form-label" for="su-email">Email</label><input id="su-email" name="email" type="email" autocomplete="email" class="form-input" data-validate="required email"><p class="form-error" data-error-for="su-email"></p></div>
+        <div>
+          <label class="form-label" for="su-password">Password</label>
+          <div class="relative"><input id="su-password" name="password" type="password" autocomplete="new-password" class="form-input pr-11" data-validate="required password">
+            <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy" data-toggle-pass="su-password" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div>
+          <div class="flex gap-1 mt-2" id="strength"><span class="h-1.5 flex-1 rounded bg-slate-200"></span><span class="h-1.5 flex-1 rounded bg-slate-200"></span><span class="h-1.5 flex-1 rounded bg-slate-200"></span><span class="h-1.5 flex-1 rounded bg-slate-200"></span></div>
+          <p class="form-error" data-error-for="su-password"></p>
+        </div>
+        <div><label class="form-label" for="su-confirm">Confirm Password</label><input id="su-confirm" type="password" autocomplete="new-password" class="form-input" data-validate="required match" data-match="su-password"><p class="form-error" data-error-for="su-confirm"></p></div>
+
+        <div class="robot-box">
+          <label class="flex items-center gap-3 text-sm font-medium cursor-pointer"><input id="su-robot" type="checkbox" class="w-6 h-6 accent-orange-500" data-validate="required" data-msg="Please confirm you are not a robot."> I'm not a robot</label>
+          <i class="fa-solid fa-shield-halved text-2xl text-navy-500"></i>
+        </div>
+        <p class="form-error text-center" data-error-for="su-robot"></p>
+
+        <label class="flex items-start gap-2 text-sm"><input id="su-terms" type="checkbox" class="accent-orange-500 mt-1" data-validate="required" data-msg="Please accept the terms."> I agree to the <a href="#" class="text-navy underline">Terms</a> and <a href="#" class="text-navy underline">Privacy Policy</a>.</label>
+        <p class="form-error" data-error-for="su-terms"></p>
+
+        <button class="btn btn-block text-white bg-gradient-to-r from-navy to-navy-500 hover:opacity-95" type="submit">Register</button>
+      </form>
+      <p class="text-center text-sm text-slate-500 mt-5">Already have an account? <a href="signin.html" class="text-brand font-semibold underline">Sign In</a></p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

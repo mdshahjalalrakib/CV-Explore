@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Job — CV-Explore</title>
+  <meta name="description" content="Search verified job postings by position, location and type.">
+  <meta name="theme-color" content="#0b2e6b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS (Play CDN) + theme config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JavaScript (deferred, runs after the page is parsed) -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/jobs.js" defer></script>
+</head>
+<body data-page="jobs">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero-bg">
+      <div class="max-w-site mx-auto px-4 sm:px-6 pt-10 pb-14 grid lg:grid-cols-5 gap-10 items-center">
+        <div class="lg:col-span-3">
+          <nav class="text-sm text-slate-500"><a href="index.html" class="hover:text-navy"><i class="fa-solid fa-house"></i></a> › Jobs</nav>
+          <h1 class="mt-4 text-4xl sm:text-5xl font-bold leading-tight"><span class="line-through decoration-red-500 decoration-4 text-slate-400">Ghost jobs.</span><br>Only <span class="text-gradient">real openings.</span></h1>
+          <p class="mt-4 text-slate-600 max-w-xl">Not hearing back? Ghost jobs are a big reason. We verify postings and flag the fakes before you apply.</p>
+          <form id="search-form" class="mt-7 card p-2 flex flex-col sm:flex-row gap-2" role="search">
+            <div class="flex items-center gap-2 flex-1 px-3"><i class="fa-solid fa-magnifying-glass text-slate-400"></i><input id="q" class="w-full py-3 outline-none bg-transparent" placeholder="Job title, skill or company" aria-label="Keyword"></div>
+            <div class="flex items-center gap-2 sm:w-48 px-3 sm:border-l border-slate-200"><i class="fa-solid fa-location-dot text-slate-400"></i><input id="loc" class="w-full py-3 outline-none bg-transparent" placeholder="Location" aria-label="Location" list="loc-list"></div>
+            <datalist id="loc-list"><option>Dhaka</option><option>Chattogram</option><option>Gazipur</option><option>Sylhet</option><option>Khulna</option><option>Rajshahi</option><option>Remote</option></datalist>
+            <button class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i><span class="sm:hidden">Search</span></button>
+          </form>
+          <a href="index.html#ats-checker" class="inline-block mt-3 text-sm text-navy underline"><i class="fa-solid fa-upload mr-1"></i> Or upload your CV to check your ATS score first</a>
+        </div>
+        <div class="lg:col-span-2 card p-5 reveal">
+          <div class="flex justify-between items-center text-sm">
+            <p class="font-semibold"><span class="inline-block w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>Checking new postings</p>
+            <p class="text-slate-500"><span id="live-count">0</span> verified today</p>
+          </div>
+          <div id="live-list" class="mt-4 space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-gradient-to-r from-navy-50 to-brand-50 py-10">
+      <div class="max-w-site mx-auto px-4 sm:px-6 grid grid-cols-3 gap-4 text-center">
+        <div><p class="text-3xl sm:text-4xl font-bold text-navy" data-count="7.5" data-suffix="K">0</p><p class="text-xs sm:text-sm text-slate-600 mt-1">postings checked every week</p></div>
+        <div><p class="text-3xl sm:text-4xl font-bold text-navy" data-count="1240">0</p><p class="text-xs sm:text-sm text-slate-600 mt-1">likely ghost jobs flagged</p></div>
+        <div><p class="text-3xl sm:text-4xl font-bold text-navy" data-count="25">0</p><p class="text-xs sm:text-sm text-slate-600 mt-1">checks on every posting</p></div>
+      </div>
+    </section>
+
+    <section class="py-12">
+      <div class="max-w-site mx-auto px-4 sm:px-6 grid lg:grid-cols-4 gap-8">
+        <!-- Filters -->
+        <aside class="lg:col-span-1">
+          <div class="lg:hidden mb-3"><button id="filters-toggle" class="btn btn-ghost btn-block"><i class="fa-solid fa-sliders"></i> Filters</button></div>
+          <div id="filters" class="hidden lg:block card p-5 space-y-6 lg:sticky lg:top-[90px]">
+            <div class="flex justify-between items-center"><h2 class="font-bold">Filters</h2><button id="clear-filters" class="text-sm text-brand font-semibold">Clear all</button></div>
+            <div><p class="form-label">Category</p><select id="f-category" class="form-input"><option value="">All categories</option></select></div>
+            <div><p class="form-label">Job type</p><div class="space-y-2 text-sm" data-group="type">
+              <label class="flex gap-2 items-center"><input type="checkbox" value="Full-time" class="accent-orange-500"> Full-time</label>
+              <label class="flex gap-2 items-center"><input type="checkbox" value="Part-time" class="accent-orange-500"> Part-time</label>
+              <label class="flex gap-2 items-center"><input type="checkbox" value="Contract" class="accent-orange-500"> Contract</label>
+              <label class="flex gap-2 items-center"><input type="checkbox" value="Internship" class="accent-orange-500"> Internship</label></div></div>
+            <div><p class="form-label">Work mode</p><div class="space-y-2 text-sm" data-group="workMode">
+              <label class="flex gap-2 items-center"><input type="checkbox" value="On-site" class="accent-orange-500"> On-site</label>
+              <label class="flex gap-2 items-center"><input type="checkbox" value="Hybrid" class="accent-orange-500"> Hybrid</label>
+              <label class="flex gap-2 items-center"><input type="checkbox" value="Remote" class="accent-orange-500"> Remote</label></div></div>
+            <div><p class="form-label">Experience level</p><div class="space-y-2 text-sm" data-group="experience">
+              <label class="flex gap-2 items-center"><input type="checkbox" value="Entry" class="accent-orange-500"> Entry level</label>
+              <label class="flex gap-2 items-center"><input type="checkbox" value="Mid" class="accent-orange-500"> Mid level</label>
+              <label class="flex gap-2 items-center"><input type="checkbox" value="Senior" class="accent-orange-500"> Senior level</label></div></div>
+            <label class="flex gap-2 items-center text-sm font-semibold"><input id="f-verified" type="checkbox" class="accent-orange-500"> Verified jobs only</label>
+          </div>
+        </aside>
+
+        <!-- Results -->
+        <div class="lg:col-span-3">
+          <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mb-5">
+            <p id="result-count" class="text-slate-600"></p>
+            <select id="sort" class="form-input sm:w-52" aria-label="Sort jobs"><option value="newest">Newest first</option><option value="salary">Highest salary</option><option value="title">Title A–Z</option></select>
+          </div>
+          <div id="job-list" class="space-y-4"></div>
+          <div id="pagination" class="flex justify-center gap-2 mt-8"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Job detail modal -->
+  <div id="job-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box !max-w-2xl">
+      <div id="job-detail"></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+</body>
+</html>
